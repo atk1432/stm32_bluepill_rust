@@ -1,0 +1,16 @@
+[build]
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# Nạp và chạy thẳng qua ST-Link bằng lệnh `cargo run`
+# runner = "probe-rs run --chip STM32F103C8"
+
+rustflags = [
+  "-C", "link-arg=-Tlink.x",
+]
+
+[alias]
+# Lệnh tắt xuất file .hex hoặc .bin nếu bạn nạp bằng STM32CubeProgrammer / ST-Link Utility
+hex = "objcopy --bin stm32_bluepill_rust --release -- -O ihex firmware.hex"
+bin = "objcopy --bin stm32_bluepill_rust --release -- -O binary firmware.bin"
+size = "size --release -- -A"

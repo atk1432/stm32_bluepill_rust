@@ -1,0 +1,11 @@
+/target
+
+
+# File firmware xuất ra khi build/objcopy
+*.hex
+*.bin
+*.elf
+
+# File cấu hình riêng của IDE (VS Code, v.v.)
+.vscode/
+.idea/
